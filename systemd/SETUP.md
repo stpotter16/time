@@ -5,10 +5,10 @@ existing box-wide `litestream.service` (already running unprivileged as
 its own `litestream` user for `biodata` and `dump`) via a group shared
 with hours' data directory.
 
-This replaces the Fly/Docker deployment (`Dockerfile`, `docker-entrypoint`,
-`fly.toml`). Those files are left in place, inactive, and can be removed
-once this deployment has run cleanly for a while and Fly is confirmed
-decommissioned.
+This replaces the Fly/Docker deployment. The Fly app has been decommissioned
+and `Dockerfile`, `docker-entrypoint`, `fly.toml`, `.dockerignore`, the
+Fly-flavored `.env.example`, and `dev-scripts/deploy.sh` have been removed
+from the repo accordingly.
 
 ## 1. Build the binary
 
@@ -280,9 +280,9 @@ and unaffected either way.
   doesn't take hours down with it, and restore being manual (step 8) means
   there's no automatic-restore completion for a hard `Requires=` to
   actually wait on.
-- **`snapshot-interval` and restore time**: litestream 0.3.13 (pinned in
-  the `Dockerfile`, same major version biodata and dump run) has no
-  compaction — WAL segments accumulate between snapshots rather than
+- **`snapshot-interval` and restore time**: litestream 0.3.13 (the version
+  the now-removed Dockerfile pinned; same major version biodata and dump
+  run) has no compaction — WAL segments accumulate between snapshots rather than
   getting merged, so a long `snapshot-interval` with a short
   `sync-interval` can build up many small objects that slow down future
   restores. Hours' `litestream.yml` uses `snapshot-interval: 24h` /
