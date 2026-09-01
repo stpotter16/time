@@ -1,0 +1,27 @@
+[Unit]
+Description=Hours time tracking server
+After=network-online.target litestream.service
+Wants=network-online.target litestream.service
+
+[Service]
+Type=simple
+User=hours
+Group=hours
+WorkingDirectory=/opt/hours
+ExecStart=/opt/hours/hours
+EnvironmentFile=/etc/hours/hours.env
+UMask=0007
+KillSignal=SIGINT
+TimeoutStopSec=10s
+Restart=on-failure
+RestartSec=5s
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/hours
+CapabilityBoundingSet=
+AmbientCapabilities=
+
+[Install]
+WantedBy=multi-user.target
